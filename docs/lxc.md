@@ -67,7 +67,7 @@ Run the playbook, then the ceremonies:
 $ (cd ../ansible/foundation-vault && ansible-playbook foundation-vault.yml)
 $ vault-ceremony init
 $ for h in alice bob carol; do vault-ceremony key --as $h | pgp-personas decrypt --as $h | vault-ceremony unseal --node foundation-vault-0 --as $h; done
-$ for h in alice bob carol; do vault-ceremony key --as $h | pgp-personas decrypt --as $h | vault-ceremony unseal --as $h; done     # again if a node has not joined yet
+$ for h in alice bob carol; do vault-ceremony key --as $h | pgp-personas decrypt --as $h | vault-ceremony unseal --as $h; done
 $ vault-ceremony initial-root-token --as alice | pgp-personas decrypt --as alice | vault-ceremony bootstrap --as alice
 ```
 
